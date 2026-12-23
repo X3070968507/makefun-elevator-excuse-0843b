@@ -17,11 +17,27 @@ def output_path() -> Path:
     return Path.cwd() / "entry.txt"
 
 
+def validate(line: str) -> str:
+    """Enforce the brief: one unquoted English line of at most 160 characters."""
+    cleaned = line.strip()
+    if not cleaned or "\n" in cleaned or "\r" in cleaned:
+        raise ValueError("entry must be exactly one non-empty line")
+    if len(cleaned) > 160:
+        raise ValueError(f"entry is {len(cleaned)} characters; limit is 160")
+    if cleaned[0] in "\"'" and cleaned[-1] == cleaned[0]:
+        raise ValueError("entry must not be wrapped in quotation marks")
+    if not cleaned.isascii():
+        raise ValueError("entry must be plain English text")
+    return cleaned
+
+
 def main() -> None:
+    line = validate(LINE)
     destination = output_path()
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(LINE + "\n", encoding="utf-8")
-    print(LINE)
+    destination.write_text(line + "\n", encoding="utf-8")
+    destination.chmod(0o644)
+    print(line)
 
 
 if __name__ == "__main__":
