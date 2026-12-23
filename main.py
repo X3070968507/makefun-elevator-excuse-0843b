@@ -4,8 +4,8 @@ import os
 from pathlib import Path
 
 LINE = (
-    "I stopped between 5 and 6 because the toddler in 5A presses my alarm "
-    "bell every morning, and today I wanted witnesses."
+    "I stopped between 5 and 6 because the toddler in 5A has pressed my alarm "
+    "bell 41 mornings straight, and today the bell gets a witness."
 )
 
 
